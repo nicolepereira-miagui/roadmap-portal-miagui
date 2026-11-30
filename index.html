@@ -189,16 +189,33 @@ p { margin: 0; }
 .groups { max-height: min(40vh, 380px) !important; }
 
 /* Ecossistema grande */
-.eco-slide .inner { max-width: 1400px; }
-.eco-wrap { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 36px; align-items: center; }
+.eco-slide { padding-top: calc(env(safe-area-inset-top, 0px) + 60px) !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px) !important; }
+.eco-slide .inner { max-width: 1560px; }
+.eco-wrap { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; align-items: center; }
 .eco-side { display: grid; gap: 16px; align-content: center; }
 .eco-side .lead { font-size: 17px; }
 .eco-card { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
 .eco-card h3 { margin: 0; font: 900 34px/1 var(--f-body); letter-spacing: -.01em; }
 .eco-card .flows { grid-template-columns: 1fr; border-bottom: 0; padding-bottom: 0; gap: 12px; }
 .eco-tip { font: 600 9.5px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
-#eco { width: 100%; height: auto; max-height: calc(100vh - 190px); display: block; overflow: visible; }
-#eco .eco-node text { font-size: 15px; }
+#eco { width: 100%; height: auto; max-height: calc(100vh - 128px); display: block; overflow: visible; margin: 0 auto; }
+#eco .eco-node text { font-size: 16px; }
+#eco .eco-link { stroke-width: 1.2; }
+#eco .eco-link.on { stroke-width: 2.4; filter: url(#eco-glow); }
+.eco-node .halo { fill: none; stroke: var(--red); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.eco-node.sel .halo { animation: halo 1.8s ease-out infinite; }
+@keyframes halo { 0% { opacity: .8; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.6); } }
+.eco-node.sel circle.dot2 { filter: url(#eco-glow); }
+.eco-lab text { font: 700 12px var(--f-mono); letter-spacing: .04em; fill: #fff; paint-order: stroke; stroke: #08080a; stroke-width: 6px; stroke-linejoin: round; }
+.eco-lab { display: none; }
+.eco-cap { font: 700 12.5px var(--f-mono); letter-spacing: .02em; fill: var(--red-hot); }
+.eco-cap tspan { text-transform: none; }
+.eco-arc { fill: none; stroke: #222228; stroke-width: 3; transition: stroke .4s; }
+.eco-arc.on { stroke: var(--red); }
+.eco-arc-t { font: 600 10.5px var(--f-mono); letter-spacing: .22em; fill: var(--dim); transition: fill .4s; }
+.eco-arc-t.on { fill: var(--red-hot); }
+.eco-side h2 { font-size: clamp(32px, 3.6vw, 52px); }
+#e-group { color: var(--red-hot); }
 @media (max-width: 1000px) {
   .eco-wrap { grid-template-columns: 1fr; }
   #eco { max-height: 70vh; }
@@ -222,6 +239,89 @@ p { margin: 0; }
 .del .st small { display: block; color: var(--muted); letter-spacing: .04em; text-transform: none; font: 400 12.5px/1.45 var(--f-body); margin-top: 4px; }
 .del a.see { font: 600 9.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .del a.see:hover { color: var(--fg); }
+
+/* TI e custos */
+.savings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.save { padding: 22px 32px 6px 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.save + .save { padding-left: 32px; border-left: 1px solid var(--line-soft); }
+.save-k { display: flex; align-items: center; gap: 12px; font: 600 11px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.save-k .tag { font-size: 9.5px; padding: 5px 7px; border: 1px solid var(--line); color: var(--fg); }
+.save.done .tag { background: var(--red); border-color: var(--red); }
+.save.next .tag { border-color: var(--clay); color: var(--clay); }
+.save-v { font: 900 clamp(44px, 5.2vw, 76px)/.95 var(--f-num); letter-spacing: .01em; font-variant-numeric: tabular-nums; margin-top: 8px; }
+.save.done .save-v { color: var(--fg); }
+.save.next .save-v { color: transparent; -webkit-text-stroke: 1.4px var(--clay); }
+.save-l { font: 600 10.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.save ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.save li { display: grid; gap: 1px; padding-left: 14px; border-left: 2px solid var(--line); }
+.save.done li { border-left-color: var(--red); }
+.save.next li { border-left-color: var(--clay); }
+.save li b { font-size: 16px; }
+.save li span { font-size: 13.5px; color: var(--body); }
+.save-total { font-size: 16px; color: var(--body); border-top: 1px solid var(--line-soft); padding-top: 14px; }
+.save-total b { font: 700 24px/1 var(--f-num); color: var(--red-hot); margin-left: 6px; letter-spacing: .02em; }
+.gpo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.gpo li { padding: 20px 26px 0 0; display: grid; gap: 10px; align-content: start; min-width: 0; position: relative; }
+.gpo li + li { padding-left: 26px; border-left: 1px solid var(--line-soft); }
+.gpo h3 { margin: 0; font: 700 21px/1.15 var(--f-body); }
+.gpo p { font-size: 15.5px; color: var(--body); }
+.gpo li::after { content: ""; position: absolute; top: -1px; left: 0; height: 2px; width: 0; background: var(--red); }
+.slide.active .gpo li::after { animation: line 1.2s cubic-bezier(.4,0,.2,1) forwards; }
+.slide.active .gpo li:nth-child(2)::after { animation-delay: .5s; }
+.slide.active .gpo li:nth-child(3)::after { animation-delay: 1s; }
+@keyframes line { to { width: 100%; } }
+@media (max-width: 680px) {
+  .savings, .gpo { grid-template-columns: 1fr; }
+  .save + .save, .gpo li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-soft); }
+}
+
+/* GPO */
+.gpo-def { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; }
+.gpo-word { font: 900 clamp(54px, 6vw, 92px)/.85 var(--f-num); color: transparent; -webkit-text-stroke: 1.4px var(--red); letter-spacing: .02em; }
+.gpo-def p { font-size: 17px; color: var(--body); max-width: 70ch; }
+.virada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; border-top: 1px solid var(--line); padding-top: 18px; align-items: start; }
+.pulos { display: grid; gap: 16px; }
+.pulo { display: grid; gap: 6px; padding-left: 16px; border-left: 2px solid var(--red); }
+.pulo .k { font: 700 10.5px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red-hot); }
+.pulo p { font-size: 15.5px; color: var(--body); }
+.sexta { border: 1px solid var(--line); background: rgba(12,12,15,.85); }
+.sexta-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font: 600 10.5px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.sexta-head .j-play { appearance: none; background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; padding: 6px 9px; cursor: pointer; }
+.sexta-head .j-play:hover { color: var(--fg); border-color: var(--red); }
+.sexta-head .j-play span { color: var(--red-hot); }
+.sexta ol { list-style: none; margin: 0; padding: 6px 14px 12px; display: grid; }
+.sexta li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line-soft); opacity: .22; transition: opacity .5s; }
+.sexta li:last-child { border-bottom: 0; }
+.sexta li time { font: 600 11px/1.5 var(--f-mono); color: var(--muted); }
+.sexta li p { font-size: 13.5px; color: #d8d6de; }
+.sexta li.on { opacity: 1; }
+.sexta li.on time { color: var(--red-hot); }
+.sexta li.win { opacity: 1; background: linear-gradient(90deg, rgba(215,9,38,.16), transparent); }
+.sexta li.win p { color: #fff; font-weight: 400; }
+.vs { display: grid; border-top: 1px solid var(--line); }
+.vs-row { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 20px 0; border-bottom: 1px solid var(--line-soft); align-items: center; }
+.vs-head { padding: 10px 0; font: 600 10px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.vs-row b { font-size: 18px; }
+.vs-row .old { color: var(--muted); font-size: 17px; text-decoration: line-through; text-decoration-color: rgba(215,9,38,.6); }
+.vs-row .new { color: var(--fg); font-size: clamp(20px, 2vw, 28px); font-weight: 700; display: flex; align-items: center; gap: 12px; }
+.vs-row .new::before { content: ""; width: 8px; height: 8px; background: var(--red); transform: rotate(45deg); flex: none; }
+.blender { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; border-top: 1px solid var(--line); padding-top: 16px; }
+.swap { display: flex; align-items: center; gap: 16px; font: 900 clamp(30px, 3.6vw, 52px)/1 var(--f-body); letter-spacing: -.01em; }
+.swap .from { color: var(--dim); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.swap .arrow { flex: 1; min-width: 30px; height: 1px; background: linear-gradient(90deg, var(--dim), var(--red)); position: relative; }
+.swap .arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 9px; height: 9px; border-top: 1px solid var(--red); border-right: 1px solid var(--red); transform: rotate(45deg); }
+.perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+.perks li { display: grid; gap: 2px; padding-left: 12px; border-left: 2px solid var(--red); }
+.perks b { font-size: 15px; }
+.perks span { font-size: 13.5px; color: var(--body); }
+@media (max-width: 1000px) { .virada, .blender { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .gpo-def { grid-template-columns: 1fr; gap: 10px; }
+  .vs-row { grid-template-columns: 1fr; gap: 4px; }
+  .vs-head { display: none; }
+  .perks { grid-template-columns: 1fr; }
+  .sexta li { grid-template-columns: 1fr; gap: 2px; }
+}
 
 /* Potencial */
 .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: end; border-top: 1px solid var(--line); padding-top: 22px; }
@@ -368,6 +468,114 @@ p { margin: 0; }
       </div>
     </section>
 
+    <!-- TI e custos · reduções -->
+    <section class="slide" data-chap="Custos" data-look="solid" aria-label="Reduções de custo">
+      <div class="inner">
+        <div class="eyebrow">Custos · TI</div>
+        <h2>Tecnologia que se paga<span class="dot">.</span></h2>
+        <p class="lead">Contas centralizadas e licenças revistas. O que <mark>já saiu da conta em 2026</mark> e o que sai em 2027.</p>
+        <div class="savings">
+          <article class="save done">
+            <div class="save-k"><span class="tag">Realizado</span>2026</div>
+            <div class="save-v" data-brl="343500">R$ 343.500</div>
+            <div class="save-l">de redução</div>
+            <ul>
+              <li><b>Contas de IA centralizadas</b><span>organização e redução de custos · 10 licenças</span></li>
+              <li><b>Chaos</b><span>50 licenças</span></li>
+              <li><b>Outros</b></li>
+            </ul>
+          </article>
+          <article class="save next">
+            <div class="save-k"><span class="tag">Previsto</span>2027</div>
+            <div class="save-v" data-brl="296500">R$ 296.500</div>
+            <div class="save-l">de redução prevista</div>
+            <ul>
+              <li><b>Wrike</b><span>30 licenças</span></li>
+              <li><b>Miro</b><span>30 licenças</span></li>
+              <li><b>SyncSketch</b><span>1 licença</span></li>
+              <li><b>Outros</b></li>
+            </ul>
+          </article>
+        </div>
+        <p class="save-total">Somando o realizado em 2026 e o previsto para 2027: <b data-brl="640000">R$ 640.000</b></p>
+      </div>
+    </section>
+
+    <!-- GPO · 1 · Como fazíamos antes -->
+    <section class="slide" data-chap="GPO" data-look="clay" aria-label="GPO: como fazíamos antes">
+      <div class="inner">
+        <div class="eyebrow">GPO · apresenta Eduardo, da TI</div>
+        <h2>Como fazíamos antes<span class="dot">.</span></h2>
+        <div class="gpo-def">
+          <div class="gpo-word">GPO</div>
+          <p>Uma diretriz que comanda todas as máquinas do nosso domínio. Funciona como um <mark>controle remoto central da TI</mark>: em vez de mexer em um computador por vez, aplicamos regras e scripts automaticamente em todas as máquinas da empresa, agilizando instalações e mantendo tudo padronizado.</p>
+        </div>
+        <div class="lbl">Modo manual · o fluxo antigo</div>
+        <ol class="gpo">
+          <li><div class="num">01</div><h3>Interrupção do trabalho</h3><p>Precisávamos acionar cada artista e pedir para deslogar para fazer atualizações de software.</p></li>
+          <li><div class="num">02</div><h3>Acesso um por um</h3><p>Era preciso entrar de máquina em máquina para rodar instaladores e fazer ajustes à mão.</p></li>
+          <li><div class="num">03</div><h3>Lentidão e imprevistos</h3><p>Algumas instalações e atualizações levavam muito tempo e davam dor de cabeça quando não davam certo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- GPO · 2 · A virada -->
+    <section class="slide" data-chap="GPO" data-look="solid" aria-label="GPO: a virada">
+      <div class="inner">
+        <div class="eyebrow">GPO · o novo fluxo</div>
+        <h2>A virada: automação invisível<span class="dot">.</span></h2>
+        <div class="virada">
+          <div class="pulos">
+            <div class="pulo"><span class="k">O pulo do gato</span><p>Aproveitar o <mark>reinício das máquinas às sextas, ao meio-dia</mark>, que já limpa os caches para a farm no fim de semana, para aplicar as mudanças sem atrapalhar o trabalho de ninguém.</p></div>
+            <div class="pulo"><span class="k">IA + scripts</span><p>Uso de IA para criar e agilizar os scripts de instalação, de atualização de software e os arquivos padronizados de performance.</p></div>
+            <div class="pulo"><span class="k">GPO na inicialização</span><p>Os scripts ficam ligados às diretrizes da GPO e rodam sozinhos assim que o Windows inicia, de forma invisível.</p></div>
+          </div>
+          <div class="sexta" id="sexta">
+            <div class="sexta-head"><span>Sexta-feira · 12h</span><button type="button" class="j-play" id="sexta-play" aria-label="Repetir a sequência de sexta-feira"><span aria-hidden="true">▶</span> Repetir</button></div>
+            <ol id="sexta-steps"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GPO · 3 · Antes e depois -->
+    <section class="slide" data-chap="GPO" data-look="solid" aria-label="GPO: impacto real">
+      <div class="inner">
+        <div class="eyebrow">GPO · impacto real</div>
+        <h2>Antes e depois<span class="dot">.</span></h2>
+        <div class="vs">
+          <div class="vs-row vs-head"><span></span><span>Antes</span><span>Com a GPO</span></div>
+          <div class="vs-row"><b>Interrupção</b><span class="old">Pedir para deslogar</span><span class="new">Zero impacto no expediente</span></div>
+          <div class="vs-row"><b>Execução</b><span class="old">Máquina por máquina</span><span class="new">Todas juntas, pela GPO</span></div>
+          <div class="vs-row"><b>Padronização</b><span class="old">Risco de divergências</span><span class="new">Padrão único e consistente</span></div>
+          <div class="vs-row"><b>Estabilidade</b><span class="old">Problemas no dia a dia</span><span class="new">Caches limpos e farm otimizada</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GPO · 4 · Blender e próximo nível -->
+    <section class="slide" data-chap="GPO" data-look="wire" aria-label="GPO: novo padrão Blender e próximo nível">
+      <div class="inner">
+        <div class="eyebrow">GPO · evolução e futuro</div>
+        <h2>Novo padrão Blender e o próximo nível<span class="dot">.</span></h2>
+        <p class="lead">Com o <mark>Blender como novo padrão</mark>, no lugar do 3DS Max, temos muito mais possibilidades de incluir scripts e funções, e de um jeito muito mais simples.</p>
+        <div class="blender">
+          <div class="swap"><span class="from">3DS Max</span><span class="arrow" aria-hidden="true"></span><span class="to">Blender</span></div>
+          <ul class="perks">
+            <li><b>API Python nativa</b><span>Configurações, add-ons e pipelines automatizados direto por código.</span></li>
+            <li><b>Muito mais simples com IA</b><span>Criar, testar e ajustar scripts sob medida ficou rápido.</span></li>
+            <li><b>Padrão direto pela GPO</b><span>Preferências, caminhos e recursos chegam prontos em toda a rede.</span></li>
+            <li><b>Evolução contínua</b><span>Melhorias de performance e recursos novos sem atrito.</span></li>
+          </ul>
+        </div>
+        <ol class="gpo">
+          <li><div class="num">01</div><h3>A TI agindo sem aparecer</h3><p>Atualizações e mudanças acontecem sem interromper o trabalho dos artistas.</p></li>
+          <li><div class="num">02</div><h3>Farm e performance</h3><p>Máquinas padronizadas, caches limpos e render farm mais estável, no fim de semana e no dia a dia.</p></li>
+          <li><div class="num">03</div><h3>Possibilidades sem fim</h3><p>Com IA e a GPO, dá para inventar funções novas o tempo todo.</p></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- 6 · Potencial: destaque -->
     <section class="slide" data-chap="Potencial" data-look="wire" aria-label="Até onde podemos chegar">
       <div class="inner">
@@ -407,16 +615,16 @@ p { margin: 0; }
           <div class="eco-side">
             <div class="eyebrow">Ecossistema</div>
             <h2>Tudo conectado<span class="dot">.</span></h2>
-            <p class="lead">Nenhum perfil funciona sozinho. <mark>Negócios precisa de Viabilidade para orçar e de Financeiro para faturar</mark>, e tudo chega à Diretoria pela Controladoria.</p>
+            <p class="lead">Nenhum perfil funciona sozinho. <mark>Negócios precisa de Viabilidade para orçar e de Financeiro para faturar</mark>.</p>
             <div class="chips" id="e-chips" role="tablist" aria-label="Perfis"></div>
             <div class="eco-card">
-              <div class="lbl">Perfil escolhido</div>
+              <div class="lbl">Perfil escolhido · <span id="e-group"></span></div>
               <h3 id="e-name"></h3>
               <div class="flows"><div><div class="lbl">Recebe de</div><ul id="e-rec"></ul></div><div><div class="lbl">Entrega para</div><ul id="e-ent"></ul></div></div>
-              <p class="eco-tip">Clique em qualquer perfil do mapa.</p>
+              <p class="eco-tip">O mapa passa sozinho por cada perfil. Clique num perfil para parar nele.</p>
             </div>
           </div>
-          <svg id="eco" viewBox="-70 -30 780 700" role="group" aria-label="Ecossistema dos 14 perfis do portal e o que cada um entrega para o outro"></svg>
+          <svg id="eco" viewBox="-20 -10 800 790" role="group" aria-label="Ecossistema dos 14 perfis do portal e o que cada um entrega para o outro"></svg>
         </div>
       </div>
     </section>
@@ -648,13 +856,13 @@ p { margin: 0; }
     ['Negócios', 'Viabilidade', 'pedido de orçamento'],
     ['Viabilidade', 'Negócios', 'orçamento e preço'],
     ['Negócios', 'Financeiro', 'faturamento previsto'],
-    ['Negócios', 'Operações', 'proposta aprovada vira projeto'],
+    ['Negócios', 'Operações', 'proposta aprovada'],
     ['Operações', 'Viabilidade', 'recursos e capacidade'],
     ['Operações', 'Gerente de Projetos', 'projetos e equipes'],
     ['Gerente de Projetos', 'Financeiro', 'ordens de pagamento'],
-    ['Freelancer', 'Gerente de Projetos', 'contrato e entrega do job'],
+    ['Freelancer', 'Gerente de Projetos', 'contrato e entrega'],
     ['RH e DP', 'Financeiro', 'folha e benefícios'],
-    ['RH e DP', 'Operações', 'pessoas e disponibilidade'],
+    ['RH e DP', 'Operações', 'pessoas disponíveis'],
     ['Colaborador', 'RH e DP', 'pedidos, ponto e documentos'],
     ['Colaborador', 'Gestor', 'férias e solicitações'],
     ['Gestor', 'RH e DP', 'aprovações e avaliações'],
@@ -666,34 +874,70 @@ p { margin: 0; }
   ];
   const APOIO = { 'TI': 'máquinas, licenças e acessos', 'Admin': 'quem pode ver e fazer o quê', 'Secretaria': 'dados das pessoas e chamados' };
   const ORDEM = ['Colaborador', 'Gestor', 'RH e DP', 'Secretaria', 'Freelancer', 'Gerente de Projetos', 'Operações', 'Viabilidade', 'Negócios', 'Financeiro', 'Controladoria', 'Diretoria', 'TI', 'Admin'];
+  const GRUPOS = [['Pessoas', 0, 3], ['Produção', 4, 6], ['Comercial', 7, 8], ['Dinheiro e gestão', 9, 11], ['Apoio', 12, 13]];
   {
     const idx = name => mapa.findIndex(p => p.name === name);
     const eco = document.getElementById('eco');
-    const EC = 320, R = 236;
+    const EC = 380, R = 290, step = 360 / ORDEM.length;
+    const ang = k => (-90 + k * step) * Math.PI / 180;
     const pos = {};
-    ORDEM.forEach((name, k) => { const a = (-90 + k * 360 / ORDEM.length) * Math.PI / 180; pos[name] = { x: EC + Math.cos(a) * R, y: EC + Math.sin(a) * R, ca: Math.cos(a), sa: Math.sin(a) }; });
-    mk('circle', { cx: EC, cy: EC, r: 306, class: 'rad-orbit' }, eco);
+    ORDEM.forEach((name, k) => { const a = ang(k); pos[name] = { x: EC + Math.cos(a) * R, y: EC + Math.sin(a) * R, ca: Math.cos(a), sa: Math.sin(a), k }; });
+    const defs = mk('defs', {}, eco);
+    const mkArrow = (id, color) => { const m = mk('marker', { id, viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 9, markerHeight: 9, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, defs); mk('path', { d: 'M0,1 L10,5 L0,9 Z', fill: color }, m); };
+    mkArrow('arr-off', '#3a3a42'); mkArrow('arr-on', '#f21b3b');
+    const glow = mk('filter', { id: 'eco-glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+    mk('feGaussianBlur', { stdDeviation: 4, result: 'b' }, glow);
+    const fm = mk('feMerge', {}, glow); mk('feMergeNode', { in: 'b' }, fm); mk('feMergeNode', { in: 'SourceGraphic' }, fm);
+    mk('circle', { cx: EC, cy: EC, r: 368, class: 'rad-orbit' }, eco);
+    mk('circle', { cx: EC, cy: EC, r: 300, class: 'rad-pulse' }, eco);
+    mk('circle', { cx: EC, cy: EC, r: 300, class: 'rad-pulse b' }, eco);
     mk('circle', { cx: EC, cy: EC, r: R, fill: 'none', stroke: '#1d1d22' }, eco);
-    const gLinks = mk('g', {}, eco), gFlow = mk('g', {}, eco), gNodes = mk('g', {}, eco);
+    // anel interno com os grupos
+    const RG = 222, arcs = {};
+    GRUPOS.forEach(([name, k0, k1], gi) => {
+      const a0 = ang(k0) - step * 0.42 * Math.PI / 180, a1 = ang(k1) + step * 0.42 * Math.PI / 180;
+      const large = a1 - a0 > Math.PI ? 1 : 0;
+      const d = `M${EC + Math.cos(a0) * RG},${EC + Math.sin(a0) * RG} A${RG},${RG} 0 ${large} 1 ${EC + Math.cos(a1) * RG},${EC + Math.sin(a1) * RG}`;
+      const p = mk('path', { d, class: 'eco-arc', id: 'eco-arc-' + gi }, eco);
+      const t = mk('text', { class: 'eco-arc-t', dy: -9 }, eco);
+      const tp = mk('textPath', { href: '#eco-arc-' + gi, startOffset: '50%', 'text-anchor': 'middle' }, t); tp.textContent = name.toUpperCase();
+      arcs[name] = { p, t };
+    });
+    const groupOf = name => { const k = ORDEM.indexOf(name); return GRUPOS.find(([, a, b]) => k >= a && k <= b)[0]; };
+    const gLinks = mk('g', {}, eco), gFlow = mk('g', {}, eco), gLabels = mk('g', {}, eco), gNodes = mk('g', {}, eco);
+    const nodeR = name => 7 + counts[idx(name)] / maxN * 9;
     const links = FLUXOS.map(([a, b, label]) => {
       const p = pos[a], q = pos[b], mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
-      const path = mk('path', { d: `M${p.x},${p.y} Q${EC + (mx - EC) * 0.18},${EC + (my - EC) * 0.18} ${q.x},${q.y}`, class: 'eco-link' }, gLinks);
-      return { a, b, label, path, len: path.getTotalLength(), dots: [0, 0.5].map(o => ({ o, el: mk('circle', { r: 2.6, class: 'eco-dot' }, gFlow) })) };
+      // termina na borda do círculo do destino, para a seta aparecer
+      const ux = q.x - p.x, uy = q.y - p.y, ul = Math.hypot(ux, uy) || 1;
+      const cx = EC + (mx - EC) * 0.16 + (-uy / ul) * 34, cy = EC + (my - EC) * 0.16 + (ux / ul) * 34;
+      const dx = q.x - cx, dy = q.y - cy, dl = Math.hypot(dx, dy), rq = nodeR(b) + 3;
+      const ex = q.x - dx / dl * rq, ey = q.y - dy / dl * rq;
+      const path = mk('path', { d: `M${p.x},${p.y} Q${cx},${cy} ${ex},${ey}`, class: 'eco-link', 'marker-end': 'url(#arr-off)' }, gLinks);
+      const len = path.getTotalLength(), mid = path.getPointAtLength(len * 0.5);
+      const lab = mk('g', { class: 'eco-lab' }, gLabels);
+      const lt = mk('text', { x: mid.x, y: mid.y + 4, 'text-anchor': 'middle' }, lab); lt.textContent = label;
+      const px = -uy / ul, py = ux / ul, pair = FLUXOS.some(f => f[0] === b && f[1] === a);
+      return { a, b, label, path, len, lab, lt, px, py, pair, dots: [0, 0.33, 0.66].map(o => ({ o, el: mk('circle', { r: 2.6, class: 'eco-dot' }, gFlow) })) };
     });
     const apoio = Object.keys(APOIO).map(name => mk('line', { x1: pos[name].x, y1: pos[name].y, x2: EC, y2: EC, class: 'eco-apoio' }, gLinks));
-    mk('circle', { cx: EC, cy: EC, r: 70, fill: '#08080a', stroke: '#2a2a31' }, eco);
-    const bs = mk('svg', { x: EC - 40, y: EC - 26, width: 80, height: 36, viewBox: '116 0 76 34' }, eco);
+    mk('circle', { cx: EC, cy: EC, r: 84, fill: '#08080a', stroke: '#2a2a31' }, eco);
+    const bs = mk('svg', { x: EC - 50, y: EC - 30, width: 100, height: 44, viewBox: '116 0 76 34' }, eco);
     mk('path', { d: BADGE, fill: '#d70926', 'fill-rule': 'evenodd' }, bs);
-    mk('text', { x: EC, y: EC + 30, 'text-anchor': 'middle', fill: '#7c7a86', style: 'font: 600 9.5px var(--f-mono); letter-spacing: .18em' }, eco).textContent = 'PORTAL MIAGUI';
+    mk('text', { x: EC, y: EC + 36, 'text-anchor': 'middle', fill: '#7c7a86', style: 'font: 600 11px var(--f-mono); letter-spacing: .2em' }, eco).textContent = 'PORTAL MIAGUI';
     const nodes = {};
     ORDEM.forEach(name => {
-      const i = idx(name), p = pos[name];
+      const i = idx(name), p = pos[name], r = nodeR(name);
       const g = mk('g', { class: 'eco-node', tabindex: 0, role: 'button', 'aria-label': name }, gNodes);
-      mk('circle', { cx: p.x, cy: p.y, r: 6 + counts[i] / maxN * 8, class: 'dot2' }, g);
-      const lr = 24 + counts[i] / maxN * 7, anchor = p.ca > 0.3 ? 'start' : p.ca < -0.3 ? 'end' : 'middle';
-      mk('text', { x: p.x + p.ca * lr, y: p.y + p.sa * lr + (p.sa > 0.5 ? 13 : p.sa < -0.5 ? -3 : 5), 'text-anchor': anchor }, g).textContent = name;
-      g.addEventListener('click', () => showEco(i));
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showEco(i); } });
+      mk('circle', { cx: p.x, cy: p.y, r: r + 10, class: 'halo' }, g);
+      mk('circle', { cx: p.x, cy: p.y, r, class: 'dot2' }, g);
+      const lr = r + 16, anchor = p.ca > 0.3 ? 'start' : p.ca < -0.3 ? 'end' : 'middle';
+      const ly = p.y + p.sa * lr + (p.sa > 0.5 ? 15 : p.sa < -0.5 ? -4 : 6);
+      mk('text', { x: p.x + p.ca * lr, y: ly, 'text-anchor': anchor }, g).textContent = name;
+      g.__cap = mk('text', { x: p.x + p.ca * lr, y: ly + (p.sa < -0.5 ? -18 : 18), 'text-anchor': anchor, class: 'eco-cap' }, g);
+      g.__up = p.sa < -0.5;
+      g.addEventListener('click', () => { stopTour(); showEco(i); });
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); stopTour(); showEco(i); } });
       nodes[name] = g;
     });
     let selName = null;
@@ -702,9 +946,10 @@ p { margin: 0; }
       links.forEach(L => {
         const on = selName && (L.a === selName || L.b === selName);
         L.dots.forEach(d => {
-          const k = (t * (on ? 0.3 : 0.11) + d.o + L.len % 1) % 1, pt = L.path.getPointAtLength(k * L.len);
+          const k = (t * (on ? 0.28 : 0.1) + d.o + L.len % 1) % 1, pt = L.path.getPointAtLength(k * L.len);
           d.el.setAttribute('cx', pt.x); d.el.setAttribute('cy', pt.y);
-          d.el.setAttribute('opacity', ((on ? 1 : 0.3) * Math.sin(k * Math.PI)).toFixed(2));
+          d.el.setAttribute('r', on ? 3.2 : 2);
+          d.el.setAttribute('opacity', ((on ? 1 : 0.25) * Math.sin(k * Math.PI)).toFixed(2));
         });
       });
       requestAnimationFrame(flowEco);
@@ -718,20 +963,55 @@ p { margin: 0; }
     function showEco(i) {
       const p = mapa[i]; selName = p.name;
       document.getElementById('e-name').textContent = p.name;
+      document.getElementById('e-group').textContent = groupOf(p.name);
       const rec = FLUXOS.filter(f => f[1] === p.name).map(f => [f[0], f[2]]);
       const ent = FLUXOS.filter(f => f[0] === p.name).map(f => [f[1], f[2]]);
       if (APOIO[p.name]) ent.push(['Todo o portal', APOIO[p.name]]);
       flowList(document.getElementById('e-rec'), rec);
       flowList(document.getElementById('e-ent'), ent);
       [...eChips.children].forEach((c, j) => c.setAttribute('aria-selected', j === i ? 'true' : 'false'));
-      const near = new Set([p.name]);
-      links.forEach(L => { const on = L.a === p.name || L.b === p.name; L.path.classList.toggle('on', on); if (on) { near.add(L.a); near.add(L.b); } });
+      const near = new Set([p.name]), caps = {};
+      links.forEach(L => {
+        const on = L.a === p.name || L.b === p.name;
+        L.path.classList.toggle('on', on); L.path.setAttribute('marker-end', on ? 'url(#arr-on)' : 'url(#arr-off)');
+        L.lab.classList.toggle('on', on);
+        if (on) { near.add(L.a); near.add(L.b); gLinks.appendChild(L.path); const other = L.a === p.name ? L.b : L.a; (caps[other] = caps[other] || []).push((L.a === p.name ? '→ ' : '← ') + L.label); const pt = L.path.getPointAtLength(L.len * (L.pair ? 0.5 : (L.a === p.name ? 0.7 : 0.3))); const off = L.pair ? 16 : 0; L.lt.setAttribute('x', pt.x + L.px * off); L.lt.setAttribute('y', pt.y + L.py * off + 4); }
+      });
+      Object.entries(nodes).forEach(([n, g]) => { const c = g.__cap; c.innerHTML = ''; const list = caps[n] || []; (g.__up ? list.slice().reverse() : list).forEach((t, j) => { const ts = mk('tspan', { x: c.getAttribute('x'), dy: j === 0 ? 0 : (g.__up ? -16 : 16) }, c); ts.textContent = t; }); });
       apoio.forEach((ln, k) => ln.classList.toggle('on', Object.keys(APOIO)[k] === p.name));
       Object.entries(nodes).forEach(([n, g]) => { g.classList.toggle('sel', n === p.name); g.classList.toggle('near', n !== p.name && near.has(n)); g.classList.toggle('far', !near.has(n)); });
+      Object.entries(arcs).forEach(([n, a]) => { const on = n === groupOf(p.name); a.p.classList.toggle('on', on); a.t.classList.toggle('on', on); });
     }
-    mapa.forEach((p, i) => { const b = txt(el('button'), p.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => showEco(i)); eChips.appendChild(b); });
+    mapa.forEach((p, i) => { const b = txt(el('button'), p.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => { stopTour(); showEco(i); }); eChips.appendChild(b); });
+    // Tour: passa de perfil em perfil enquanto ninguém clica
+    let tourT = null, tourK = ORDEM.indexOf('Negócios'), touched = false;
+    const stopTour = () => { touched = true; clearInterval(tourT); tourT = null; };
+    window.__ecoTour = on => {
+      clearInterval(tourT); tourT = null;
+      if (!on || touched) return;
+      tourT = setInterval(() => { tourK = (tourK + 1) % ORDEM.length; showEco(idx(ORDEM[tourK])); }, 4200);
+    };
     showEco(idx('Negócios'));
   }
+
+  /* ---------- GPO: sexta-feira, 12h ---------- */
+  const SEXTA = [
+    ['Manhã de sexta', 'Eduardo envia a mensagem para todos lembrarem da reinicialização.'],
+    ['12:00', 'A máquina é colocada para reiniciar.'],
+    ['12:01', 'A máquina identifica as novas diretrizes da GPO.'],
+    ['12:02', 'Mudanças e atualizações são feitas automaticamente na inicialização do Windows.'],
+    ['12:03', 'O Windows carrega com os caches limpos, pronto para renderizar os jobs do fim de semana com menos chance de travar, e com menos problemas enquanto vocês trabalham nela.'],
+    ['12:04', 'Todos saem ganhando: a farm limpa e otimizada para o fim de semana, e quem usa a máquina sem problema de performance na rotina.']
+  ];
+  const sextaOl = document.getElementById('sexta-steps');
+  SEXTA.forEach(([t, p]) => { const li = el('li'); li.append(txt(el('time'), t), txt(el('p'), p)); sextaOl.appendChild(li); });
+  let sextaT = [];
+  function runSexta() {
+    sextaT.forEach(clearTimeout); sextaT = [];
+    [...sextaOl.children].forEach(li => li.classList.remove('on', 'win'));
+    [...sextaOl.children].forEach((li, i) => sextaT.push(setTimeout(() => { li.classList.add('on'); if (i === SEXTA.length - 1) li.classList.add('win'); }, 500 + i * 1500)));
+  }
+  document.getElementById('sexta-play').addEventListener('click', runSexta);
 
   /* ---------- Navegação ---------- */
   const slides = [...document.querySelectorAll('.slide')], N = slides.length;
@@ -758,6 +1038,13 @@ p { margin: 0; }
     document.getElementById('prev').disabled = n === 0; document.getElementById('next').disabled = n === N - 1;
     if (location.hash !== '#' + (n + 1)) history.replaceState(null, '', '#' + (n + 1));
     if (c === 'Caminho') setTimeout(play, 700); else stopPlay();
+    if (slides[n].querySelector('#sexta')) runSexta();
+    if (window.__ecoTour) window.__ecoTour(!!slides[n].querySelector('#eco'));
+    slides[n].querySelectorAll('[data-brl]').forEach(elv => {
+      const end = +elv.dataset.brl, t0 = performance.now(), fmt = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+      const step = t => { const k = Math.min(1, (t - t0) / 1400); elv.textContent = fmt(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
     camTarget = n === 0 ? CAM.cover : CAM.side;
     if (n !== 0) cam = { ...CAM.side };
   }
