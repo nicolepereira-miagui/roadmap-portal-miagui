@@ -332,6 +332,7 @@ p { margin: 0; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
 .idea { background: rgba(15,15,18,.92); padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; transition: background .3s; }
 .idea:hover { background: rgba(28,14,17,.95); }
+.idea .num { font-size: clamp(30px, 2.6vw, 40px); margin-bottom: 4px; }
 .idea .k { font: 600 9.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .idea h3 { margin: 0; font: 700 17px/1.2 var(--f-body); }
 .idea p { font-size: 13.5px; color: var(--body); }
@@ -410,7 +411,17 @@ p { margin: 0; }
       </div>
     </section>
 
-    <!-- 2 · Caminho -->
+    <!-- 2 · Antes -->
+    <section class="slide" data-chap="Antes" data-look="clay" aria-label="Como era antes">
+      <div class="inner">
+        <div class="eyebrow">Antes</div>
+        <h2>Como era antes<span class="dot">.</span></h2>
+        <p class="lead">A informação existia, mas <mark>espalhada</mark>: cada área com a sua planilha e o seu canal. Para saber de um projeto, alguém juntava as peças à mão.</p>
+        <div class="ba" id="ba"><div class="ba-row ba-head"><span>Área</span><span>Antes</span><span>Agora</span></div></div>
+      </div>
+    </section>
+
+    <!-- 3 · Caminho -->
     <section class="slide" data-chap="Caminho" data-look="solid" aria-label="Caminho">
       <div class="inner">
         <div class="eyebrow">Caminho · maio a novembro</div>
@@ -430,22 +441,12 @@ p { margin: 0; }
       </div>
     </section>
 
-    <!-- 3 · Antes -->
-    <section class="slide" data-chap="Antes" data-look="clay" aria-label="Como era antes">
-      <div class="inner">
-        <div class="eyebrow">Antes</div>
-        <h2>Como era antes<span class="dot">.</span></h2>
-        <p class="lead">A informação existia, mas <mark>espalhada</mark>: cada área com a sua planilha e o seu canal. Para saber de um projeto, alguém juntava as peças à mão.</p>
-        <div class="ba" id="ba"><div class="ba-row ba-head"><span>Área</span><span>Antes</span><span>Agora</span></div></div>
-      </div>
-    </section>
-
     <!-- 4 · O que faz -->
     <section class="slide" data-chap="O que faz" data-look="solid" aria-label="O que o portal faz hoje">
       <div class="inner">
         <div class="eyebrow">No ar</div>
         <h2>O que o portal faz hoje<span class="dot">.</span></h2>
-        <p class="lead"><b>14 perfis</b> e <b>246 telas</b>. Cada pessoa enxerga só o próprio recorte. Clique num perfil para ver as telas.</p>
+        <p class="lead"><b>14 perfis</b> e <b>246 telas</b>. Cada pessoa enxerga só o próprio recorte. Os perfis passam sozinhos; clique num deles para parar e ver as telas.</p>
         <div class="faz">
           <svg id="radial" viewBox="-40 -10 700 640" role="group" aria-label="Os 14 perfis do portal, cada raio do tamanho do número de telas"></svg>
           <div class="panel">
@@ -621,7 +622,7 @@ p { margin: 0; }
               <div class="lbl">Perfil escolhido · <span id="e-group"></span></div>
               <h3 id="e-name"></h3>
               <div class="flows"><div><div class="lbl">Recebe de</div><ul id="e-rec"></ul></div><div><div class="lbl">Entrega para</div><ul id="e-ent"></ul></div></div>
-              <p class="eco-tip">O mapa passa sozinho por cada perfil. Clique num perfil para parar nele.</p>
+              <p class="eco-tip">O mapa passa sozinho pelos perfis, em ordem aleatória. Clique num perfil para parar nele.</p>
             </div>
           </div>
           <svg id="eco" viewBox="-20 -10 800 790" role="group" aria-label="Ecossistema dos 14 perfis do portal e o que cada um entrega para o outro"></svg>
@@ -724,7 +725,7 @@ p { margin: 0; }
     { k: 'Ago', t: 'A produção', why: 'Com pessoas, dinheiro e comercial ligados, o projeto ganhou começo, meio e fim no mesmo lugar.', keys: ['Projetos do GP e de Operações numa tela só.', 'Painel de cada gerente de projetos.', 'TI: máquinas, licenças, contratos e chamados.', 'Manual da Miagui com os fluxos de cada área.'] },
     { k: 'Set', t: 'O uso', why: 'O foco saiu de construir e foi para usar: menos cliques e aprovações de qualquer lugar.', keys: ['Filtros e busca nas contas a pagar e a receber.', 'Pedido de plano de saúde pelo portal.', 'Avisos e aprovações pelo celular.'] },
     { k: 'Out', t: 'A cara', why: 'Um estúdio de arte visual não podia ter um sistema com cara de planilha.', keys: ['Redesenho tela a tela, no padrão premium da marca.', 'Operações simplificado em cinco páginas.', 'Desenho do CRM: lista de clientes e a ficha de cada um.'] },
-    { k: 'Nov', t: 'O conjunto', why: 'O ciclo fecha: áreas redesenhadas, entregas na reta final e a comunicação dentro do portal.', keys: ['RH e Controladoria redesenhados.', 'Conciliação bancária, holerites novos e ausências do time.', 'Conversas: a comunicação do estúdio no portal.', 'Proposta comercial e PDF redesenhados.'] }
+    { k: 'Nov', t: 'O conjunto', why: 'O ciclo fecha: áreas redesenhadas, entregas na reta final e a comunicação dentro do portal.', keys: ['RH e Controladoria redesenhados.', 'Conciliação bancária, holerites novos e ausências do time.', 'Conversas: pedidos com prioridade, visto e reações.', 'Proposta comercial e PDF redesenhados.'] }
   ];
   const antes = [
     ['Pessoas e folha', 'Planilhas separadas por área, cada uma com a sua versão.', 'Um cadastro único, com a origem de cada dado.'],
@@ -735,7 +736,7 @@ p { margin: 0; }
     ['Comunicação', 'Conversa em aplicativo de fora, longe do projeto.', 'Conversas dentro do portal, por projeto e por área.']
   ];
   const entregas = [
-    ['Comunicação', 'Conversas', 'A conversa de cada projeto fica guardada junto dele, dentro da empresa.', 'Tela pronta', 'Falta ligar o envio em tempo real.', '/colaborador/conversas'],
+    ['Comunicação', 'Conversas', 'A conversa de cada projeto fica junto dele, com prioridade nos pedidos, visto e reações.', 'Tela pronta', 'Falta ligar o envio em tempo real.', '/colaborador/conversas'],
     ['Financeiro', 'Conciliação bancária', 'Caixa conferido com o banco todo dia e fechamento do mês mais rápido.', 'Tela pronta', 'Falta validar as regras de conferência.', '/financeiro/conciliacao-bancaria'],
     ['Negócios', 'Proposta comercial nova', 'Proposta mais clara, em real, dólar ou euro, com o PDF da Miagui.', 'Em homologação', 'Falta a conferência final.', '/viabilidade/precificador?tab=gestao&context=negocios'],
     ['Gerente de projetos', 'Financeiro do projeto', 'Rentabilidade acompanhada enquanto ainda dá para corrigir.', 'Tela pronta', 'Falta liberar a carteira de cada GP.', '/gerente-projetos/projetos'],
@@ -778,7 +779,7 @@ p { margin: 0; }
 
   /* ---------- Potencial e ganhos ---------- */
   const g4 = document.getElementById('grid4');
-  ideias.forEach(([k, t, p]) => { const d = el('article', 'idea'); d.append(txt(el('div', 'k'), k), txt(el('h3'), t), txt(el('p'), p)); g4.appendChild(d); });
+  ideias.forEach(([k, t, p], i) => { const d = el('article', 'idea'); d.append(txt(el('div', 'num'), String(i + 2).padStart(2, '0')), txt(el('div', 'k'), k), txt(el('h3'), t), txt(el('p'), p)); g4.appendChild(d); });
   const g3 = document.getElementById('grid3');
   ganhos.forEach(([a, b, p]) => { const d = el('article', 'gain-c'); const w = el('div', 'w'); w.textContent = a; w.appendChild(txt(el('span'), b)); d.append(w, txt(el('p'), p)); g3.appendChild(d); });
 
@@ -821,7 +822,7 @@ p { margin: 0; }
     [...chips.children].forEach((c, j) => c.setAttribute('aria-selected', j === i ? 'true' : 'false'));
     radNodes.forEach((g, j) => g.classList.toggle('sel', j === i));
   }
-  mapa.forEach((p, i) => { const b = txt(el('button'), p.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => showPerfil(i)); chips.appendChild(b); });
+  mapa.forEach((p, i) => { const b = txt(el('button'), p.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => { stopFaz(); showPerfil(i); }); chips.appendChild(b); });
   const NS = 'http://www.w3.org/2000/svg';
   const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); Object.entries(at || {}).forEach(([k, v]) => e.setAttribute(k, v)); if (parent) parent.appendChild(e); return e; };
   const rad = document.getElementById('radial');
@@ -844,11 +845,31 @@ p { margin: 0; }
     const tx = mk('text', { x: C + ca * lr, y: C + sa * lr + (sa > 0.6 ? 10 : sa < -0.6 ? -4 : 4), 'text-anchor': anchor }, g);
     tx.textContent = p.name + ' '; mk('tspan', { class: 'n' }, tx).textContent = counts[i];
     flows.push({ dot: mk('circle', { r: 2, class: 'rad-flow', opacity: 0 }, rad), ca, sa, r1, len, off: (i * 0.37) % 1, sp: 0.12 + (i % 4) * 0.025 });
-    g.addEventListener('click', () => showPerfil(i));
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); showPerfil(i); } });
+    g.addEventListener('click', () => { stopFaz(); showPerfil(i); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); stopFaz(); showPerfil(i); } });
     return g;
   });
   showPerfil(0);
+  // Passeio: perfis em ordem aleatória (todos antes de repetir); pausa com o mouse em cima e para no clique
+  let fazT = null, fazCur = 0, fazBag = [], fazTouched = false, fazHover = false;
+  const fazBox = document.querySelector('.faz');
+  fazBox.addEventListener('pointerenter', () => { fazHover = true; });
+  fazBox.addEventListener('pointerleave', () => { fazHover = false; });
+  const nextFaz = () => {
+    if (!fazBag.length) {
+      fazBag = mapa.map((_, j) => j).filter(j => j !== fazCur);
+      for (let k = fazBag.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [fazBag[k], fazBag[j]] = [fazBag[j], fazBag[k]]; }
+    }
+    fazCur = fazBag.pop();
+    return fazCur;
+  };
+  function stopFaz() { fazTouched = true; clearInterval(fazT); fazT = null; }
+  window.__fazTour = on => {
+    clearInterval(fazT); fazT = null;
+    if (!on) { fazTouched = false; return; } // fora do slide: na próxima visita volta a andar
+    if (fazTouched) return;
+    fazT = setInterval(() => { if (!fazHover) showPerfil(nextFaz()); }, 4500);
+  };
   (function radFlow(now) { const t = now / 1000; flows.forEach(f => { const k = (t * f.sp + f.off) % 1, r = f.r1 + k * f.len; f.dot.setAttribute('cx', C + f.ca * r); f.dot.setAttribute('cy', C + f.sa * r); f.dot.setAttribute('opacity', (Math.sin(k * Math.PI) * 0.9).toFixed(2)); }); requestAnimationFrame(radFlow); })(performance.now());
 
   /* ---------- Ecossistema: slide grande no fim ---------- */
@@ -983,13 +1004,22 @@ p { margin: 0; }
       Object.entries(arcs).forEach(([n, a]) => { const on = n === groupOf(p.name); a.p.classList.toggle('on', on); a.t.classList.toggle('on', on); });
     }
     mapa.forEach((p, i) => { const b = txt(el('button'), p.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => { stopTour(); showEco(i); }); eChips.appendChild(b); });
-    // Tour: passa de perfil em perfil enquanto ninguém clica
-    let tourT = null, tourK = ORDEM.indexOf('Negócios'), touched = false;
+    // Tour: passa pelos perfis em ordem aleatória (todos aparecem antes de repetir) enquanto ninguém clica
+    let tourT = null, tourCur = 'Negócios', bag = [], touched = false;
+    const nextTour = () => {
+      if (!bag.length) {
+        bag = ORDEM.filter(n => n !== tourCur);
+        for (let k = bag.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [bag[k], bag[j]] = [bag[j], bag[k]]; }
+      }
+      tourCur = bag.pop();
+      return tourCur;
+    };
     const stopTour = () => { touched = true; clearInterval(tourT); tourT = null; };
     window.__ecoTour = on => {
       clearInterval(tourT); tourT = null;
-      if (!on || touched) return;
-      tourT = setInterval(() => { tourK = (tourK + 1) % ORDEM.length; showEco(idx(ORDEM[tourK])); }, 4200);
+      if (!on) { touched = false; return; } // fora do slide: na próxima visita volta a andar
+      if (touched) return;
+      tourT = setInterval(() => showEco(idx(nextTour())), 4200);
     };
     showEco(idx('Negócios'));
   }
@@ -1040,6 +1070,7 @@ p { margin: 0; }
     if (c === 'Caminho') setTimeout(play, 700); else stopPlay();
     if (slides[n].querySelector('#sexta')) runSexta();
     if (window.__ecoTour) window.__ecoTour(!!slides[n].querySelector('#eco'));
+    if (window.__fazTour) window.__fazTour(!!slides[n].querySelector('#radial'));
     slides[n].querySelectorAll('[data-brl]').forEach(elv => {
       const end = +elv.dataset.brl, t0 = performance.now(), fmt = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
       const step = t => { const k = Math.min(1, (t - t0) / 1400); elv.textContent = fmt(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
