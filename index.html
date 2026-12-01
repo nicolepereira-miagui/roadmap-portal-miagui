@@ -239,6 +239,12 @@ p { margin: 0; }
 .del .st small { display: block; color: var(--muted); letter-spacing: .04em; text-transform: none; font: 400 12.5px/1.45 var(--f-body); margin-top: 4px; }
 .del a.see { font: 600 9.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
 .del a.see:hover { color: var(--fg); }
+.live { display: inline-flex; align-items: center; gap: 9px; font: 600 10px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--red-hot); animation: live 2.2s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(242,27,59,.55); } 100% { box-shadow: 0 0 0 10px rgba(242,27,59,0); } }
+.del.run { padding-top: 22px; }
+.del.run .st { color: var(--muted); }
+.del.run .st small { color: var(--body); }
 
 /* TI e custos */
 .savings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
@@ -459,7 +465,17 @@ p { margin: 0; }
       </div>
     </section>
 
-    <!-- 5 · Entregando -->
+    <!-- 5 · Já rodando -->
+    <section class="slide" data-chap="Entregando" data-look="solid" aria-label="O que já está rodando">
+      <div class="inner">
+        <div class="eyebrow">Em uso</div>
+        <h2>O que já está rodando<span class="dot">.</span></h2>
+        <p class="lead">Cinco frentes já entregues e <mark>em uso no dia a dia</mark>. O que estamos entregando agora se apoia nelas.</p>
+        <div class="cols5" id="run5"></div>
+      </div>
+    </section>
+
+    <!-- 6 · Entregando -->
     <section class="slide" data-chap="Entregando" data-look="clay" aria-label="O que estamos entregando">
       <div class="inner">
         <div class="eyebrow">Reta final</div>
@@ -742,6 +758,13 @@ p { margin: 0; }
     ['Gerente de projetos', 'Financeiro do projeto', 'Rentabilidade acompanhada enquanto ainda dá para corrigir.', 'Tela pronta', 'Falta liberar a carteira de cada GP.', '/gerente-projetos/projetos'],
     ['Operações', 'Relatórios de produção', 'O fechamento da produção sai do portal, sem planilha à parte.', 'Em homologação', 'Falta a conferência final.', '/operacoes/recursos']
   ];
+  const rodando = [
+    ['Colaborador', 'Cada pessoa cuida do que é seu', 'Cada pessoa pede e acompanha o que é seu no portal, sem mandar mensagem para o RH.', 'Holerites, férias e folgas, reembolsos, documentos e benefícios.', '/colaborador'],
+    ['DP', 'O mês do DP num lugar só', 'Os dados de cada pessoa com a origem à vista e os prazos do mês num calendário.', 'Holerites e recibos, férias, ausências e admissões.', '/rh/calendario'],
+    ['Gestor', 'O time direto num painel', 'O gestor aprova os pedidos e acompanha o time sem depender de planilha.', 'Aprovações, ausências do time, jornada e banco de horas.', '/gestor'],
+    ['Negócios', 'Propostas e metas comerciais', 'O comercial acompanha cada proposta e a meta do mês sem planilha à parte.', 'Propostas, metas comerciais e previsão de faturamento.', '/negocios/visao-geral'],
+    ['Viabilidade', 'Orçamento com custo real', 'O preço nasce do custo real do time e dos terceiros, com a rentabilidade à vista.', 'Precificador, montagem do orçamento, entregáveis e terceiros.', '/viabilidade/precificador?tab=gestao']
+  ];
   const ideias = [
     ['Render farm', 'Quanto cada projeto usa de máquina', 'Horas de render e disco por projeto, ao lado do orçamento.'],
     ['Reuniões', 'Reunião que vira registro', 'Gravação, transcrição e resumo na ficha do projeto.'],
@@ -775,6 +798,17 @@ p { margin: 0; }
     const st = el('div', 'st'); st.textContent = stage; st.appendChild(txt(el('small'), next)); d.appendChild(st);
     if (BASE) { const a = txt(el('a', 'see'), 'Ver a tela ↗'); a.href = BASE + route; a.target = '_blank'; a.rel = 'noopener'; d.appendChild(a); }
     c5.appendChild(d);
+  });
+
+  /* ---------- Já rodando ---------- */
+  const run5 = document.getElementById('run5');
+  rodando.forEach(([perfil, title, gain, roda, route]) => {
+    const d = el('article', 'del run');
+    const live = el('div', 'live'); live.appendChild(el('i')); live.appendChild(document.createTextNode('Em uso'));
+    d.append(live, txt(el('div', 'area-l'), perfil), txt(el('h3'), title), txt(el('p', 'gain'), gain));
+    const st = el('div', 'st'); st.textContent = 'O que já roda'; st.appendChild(txt(el('small'), roda)); d.appendChild(st);
+    if (BASE) { const a = txt(el('a', 'see'), 'Ver a tela ↗'); a.href = BASE + route; a.target = '_blank'; a.rel = 'noopener'; d.appendChild(a); }
+    run5.appendChild(d);
   });
 
   /* ---------- Potencial e ganhos ---------- */
