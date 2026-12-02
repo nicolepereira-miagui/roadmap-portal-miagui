@@ -277,6 +277,22 @@ p { margin: 0; }
 .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--red-hot); animation: live 2.2s ease-out infinite; }
 @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(242,27,59,.55); } 100% { box-shadow: 0 0 0 10px rgba(242,27,59,0); } }
 .del.run { padding-top: 22px; }
+.wip { display: inline-flex; align-items: center; gap: 9px; }
+.wip i, .live.wip i { width: 7px; height: 7px; border-radius: 50%; background: var(--clay); box-shadow: 0 0 9px var(--clay); flex: none; animation: blink 1.1s steps(2, jump-none) infinite; animation-delay: var(--blink-d, 0s); }
+@keyframes blink { 50% { opacity: .12; box-shadow: none; } }
+.live.wip { color: var(--clay); }
+.del.run.quase { opacity: .78; transition: opacity .3s; }
+.del.run.quase:hover { opacity: 1; }
+.del.wipc { opacity: var(--str, 1); transition: opacity .3s; }
+.del.wipc:hover { opacity: 1; }
+.del.wipc .st { position: relative; }
+.del.wipc .st::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: var(--pct); background: var(--clay); }
+.slide.active .del.wipc .st::before { animation: grow 1.4s cubic-bezier(.4,0,.2,1) .35s both; }
+@keyframes grow { from { width: 0; } }
+.del.wipc.top .num { color: var(--red); }
+.del.wipc.top .st, .del.wipc.top .wip i { color: var(--red-hot); }
+.del.wipc.top .wip i { background: var(--red-hot); box-shadow: 0 0 10px var(--red-hot); }
+.del.wipc.top .st::before { background: var(--red-hot); box-shadow: 0 0 8px rgba(242,27,59,.5); }
 .del.run .st { color: var(--muted); }
 .del.run .st small { color: var(--body); }
 
@@ -409,7 +425,7 @@ p { margin: 0; }
 .slide.ghost .eyebrow, .slide.ghost .dot, .slide.ghost .num, .slide.ghost .live { -webkit-text-stroke-color: rgba(242,27,59,.75); }
 .slide.ghost svg * { fill: none !important; stroke: rgba(220,224,234,.3) !important; filter: none !important; }
 .slide.ghost img { opacity: .2; }
-.slide.ghost .live i { background: transparent !important; outline: 1px solid rgba(242,27,59,.6); }
+.slide.ghost .live i, .slide.ghost .wip i { background: transparent !important; outline: 1px solid rgba(242,27,59,.6); }
 .slide.ghost *::before, .slide.ghost *::after { color: transparent !important; -webkit-text-stroke: .6px rgba(226,228,238,.55); box-shadow: none !important; }
 .slide.ghost .j-keys p::before, .slide.ghost .vs-row .new::before, .slide.ghost .group a::before, .slide.ghost .group span::before { background: transparent !important; outline: 1px solid rgba(242,27,59,.6); outline-offset: -1px; }
 .scan { position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 7; pointer-events: none; display: none; will-change: transform; }
@@ -541,7 +557,7 @@ p { margin: 0; }
       <div class="inner">
         <div class="eyebrow">Em uso</div>
         <h2>O que já está rodando<span class="dot">.</span></h2>
-        <p class="lead">Seis frentes já entregues e <mark>em uso no dia a dia</mark>. O que estamos entregando agora se apoia nelas.</p>
+        <p class="lead">Cinco frentes já entregues e <mark>em uso no dia a dia</mark>, e Negócios quase lá. O que estamos entregando agora se apoia nelas.</p>
         <div class="cols5 cols6" id="run5"></div>
       </div>
     </section>
@@ -825,18 +841,18 @@ p { margin: 0; }
     ['Comunicação', 'Conversa em aplicativo de fora, longe do projeto.', 'Conversas dentro do portal, por projeto e por área.']
   ];
   const entregas = [
-    ['Comunicação', 'Conversas', 'A conversa de cada projeto fica junto dele, com prioridade nos pedidos, visto e reações.', 'Tela pronta', 'Falta ligar o envio em tempo real.', '/colaborador/conversas'],
-    ['Financeiro', 'Conciliação bancária', 'Caixa conferido com o banco todo dia e fechamento do mês mais rápido.', 'Tela pronta', 'Falta validar as regras de conferência.', '/financeiro/conciliacao-bancaria'],
-    ['Negócios → Produção', 'Caminho da proposta', 'A proposta aprovada segue para orçamento, cronograma, cliente e produção, e cada área vê em que etapa ela está.', 'Tela pronta', 'Falta a conferência final.', '/negocios/propostas'],
-    ['Gerente de projetos', 'Financeiro do projeto', 'Rentabilidade acompanhada enquanto ainda dá para corrigir.', 'Tela pronta', 'Falta liberar a carteira de cada GP.', '/gerente-projetos/projetos'],
-    ['Operações', 'Relatórios de produção', 'O fechamento da produção sai do portal, sem planilha à parte.', 'Em homologação', 'Falta a conferência final.', '/operacoes/recursos']
+    ['Comunicação', 'Conversas', 'A conversa de cada projeto fica junto dele, com prioridade nos pedidos, visto e reações.', 'Tela pronta', 'Falta ligar o envio em tempo real.', '/colaborador/conversas', 50],
+    ['Financeiro', 'Conciliação bancária', 'Caixa conferido com o banco todo dia e fechamento do mês mais rápido.', 'Tela pronta', 'Falta validar as regras de conferência.', '/financeiro/conciliacao-bancaria', 65],
+    ['Negócios → Produção', 'Caminho da proposta', 'A proposta aprovada segue para orçamento, cronograma, cliente e produção, e cada área vê em que etapa ela está.', 'Tela pronta', 'Falta a conferência final.', '/negocios/propostas', 80],
+    ['Gerente de projetos', 'Financeiro do projeto', 'Rentabilidade acompanhada enquanto ainda dá para corrigir.', 'Tela pronta', 'Falta liberar a carteira de cada GP.', '/gerente-projetos/projetos', 45],
+    ['Operações', 'Relatórios de produção', 'O fechamento da produção sai do portal, sem planilha à parte.', 'Em homologação', 'Falta a conferência final.', '/operacoes/recursos', 90]
   ];
   const rodando = [
     ['Colaborador', 'Cada pessoa cuida do que é seu', 'Cada pessoa pede e acompanha o que é seu no portal, sem mandar mensagem para o RH.', 'Holerites, férias e folgas, reembolsos, documentos e benefícios.', '/colaborador'],
     ['RH', 'O time inteiro num cadastro', 'Cada pessoa com cadastro, cargo e histórico num lugar só, do primeiro ao último dia.', 'Colaboradores, arquitetura de cargos, avaliação de desempenho, feedbacks e pesquisa de clima.', '/rh'],
     ['DP', 'O mês do DP num lugar só', 'Os dados de cada pessoa com a origem à vista e os prazos do mês num calendário.', 'Holerites e recibos, férias, ausências e admissões.', '/rh/calendario'],
     ['Gestor', 'O time direto num painel', 'O gestor aprova os pedidos e acompanha o time sem depender de planilha.', 'Aprovações, ausências do time, jornada e banco de horas.', '/gestor'],
-    ['Negócios', 'Propostas e metas comerciais', 'O comercial acompanha cada proposta e a meta do mês sem planilha à parte.', 'Proposta comercial nova com o PDF da Miagui, metas comerciais e previsão de faturamento.', '/negocios/visao-geral'],
+    ['Negócios', 'Propostas e metas comerciais', 'O comercial acompanha cada proposta e a meta do mês sem planilha à parte.', 'Proposta comercial nova com o PDF da Miagui, metas comerciais e previsão de faturamento.', '/negocios/visao-geral', true],
     ['Viabilidade', 'Orçamento com custo real', 'O preço nasce do custo real do time e dos terceiros, com a rentabilidade à vista.', 'Precificador, montagem do orçamento, entregáveis e terceiros.', '/viabilidade/precificador?tab=gestao']
   ];
   const ideias = [
@@ -866,21 +882,25 @@ p { margin: 0; }
 
   /* ---------- Entregando ---------- */
   const c5 = document.getElementById('cols5');
-  entregas.forEach(([area, title, gain, stage, next, route], i) => {
-    const d = el('article', 'del');
+  // Força do cartão pelo andamento: o mais encaminhado fica em evidência, o menos, mais apagado
+  const forca = p => p >= 85 ? 1 : p >= 75 ? .86 : p >= 60 ? .74 : .62;
+  const topo = Math.max(...entregas.map(e => e[6]));
+  entregas.forEach(([area, title, gain, stage, next, route, pct], i) => {
+    const d = el('article', 'del wipc' + (pct === topo ? ' top' : ''));
+    d.style.setProperty('--pct', pct + '%'); d.style.setProperty('--str', forca(pct)); d.style.setProperty('--blink-d', (-i * 0.37).toFixed(2) + 's');
     d.append(txt(el('div', 'num'), String(i + 1).padStart(2, '0')), txt(el('div', 'area-l'), area), txt(el('h3'), title), txt(el('p', 'gain'), gain));
-    const st = el('div', 'st'); st.textContent = stage; st.appendChild(txt(el('small'), next)); d.appendChild(st);
+    const st = el('div', 'st'); const wip = el('span', 'wip'); wip.appendChild(el('i')); wip.appendChild(document.createTextNode(stage)); st.appendChild(wip); st.appendChild(txt(el('small'), next)); d.appendChild(st);
     if (BASE) { const a = txt(el('a', 'see'), 'Ver a tela ↗'); a.href = BASE + route; a.target = '_blank'; a.rel = 'noopener'; d.appendChild(a); }
     c5.appendChild(d);
   });
 
   /* ---------- Já rodando ---------- */
   const run5 = document.getElementById('run5');
-  rodando.forEach(([perfil, title, gain, roda, route]) => {
-    const d = el('article', 'del run');
-    const live = el('div', 'live'); live.appendChild(el('i')); live.appendChild(document.createTextNode('Em uso'));
+  rodando.forEach(([perfil, title, gain, roda, route, quase]) => {
+    const d = el('article', 'del run' + (quase ? ' quase' : ''));
+    const live = el('div', quase ? 'live wip' : 'live'); live.appendChild(el('i')); live.appendChild(document.createTextNode(quase ? 'Quase entregando' : 'Em uso'));
     d.append(live, txt(el('div', 'area-l'), perfil), txt(el('h3'), title), txt(el('p', 'gain'), gain));
-    const st = el('div', 'st'); st.textContent = 'O que já roda'; st.appendChild(txt(el('small'), roda)); d.appendChild(st);
+    const st = el('div', 'st'); st.textContent = quase ? 'Na reta final' : 'O que já roda'; st.appendChild(txt(el('small'), roda)); d.appendChild(st);
     if (BASE) { const a = txt(el('a', 'see'), 'Ver a tela ↗'); a.href = BASE + route; a.target = '_blank'; a.rel = 'noopener'; d.appendChild(a); }
     run5.appendChild(d);
   });
