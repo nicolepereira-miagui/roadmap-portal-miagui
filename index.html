@@ -388,6 +388,22 @@ p { margin: 0; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); }
 .idea { background: rgba(15,15,18,.92); padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; transition: background .3s; }
 .idea:hover { background: rgba(28,14,17,.95); }
+/* Próximos passos: os tópicos sobem em sequência, a linha vermelha se desenha no topo e um brilho de render passa de tempos em tempos */
+.idea { position: relative; overflow: hidden; transition: background .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.idea:hover { transform: translateY(-3px); }
+#grid4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { #grid4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { #grid4 { grid-template-columns: 1fr; } }
+.idea::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--red); box-shadow: 0 0 10px rgba(242,27,59,.7); }
+.idea::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.045) 45%, rgba(242,27,59,.08) 55%, transparent); transform: skewX(-14deg); pointer-events: none; }
+.slide.active .idea { animation: idea-sobe .75s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 90ms + 250ms); }
+.slide.active .idea::before { animation: idea-linha .9s cubic-bezier(.4,0,.2,1) forwards; animation-delay: calc(var(--i, 0) * 90ms + 550ms); }
+.slide.active .idea::after { animation: idea-brilho 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .35s + 1.8s); }
+.slide.active .idea .k { animation: idea-k 1s steps(2, jump-none) 2; animation-delay: calc(var(--i, 0) * 90ms + 650ms); }
+@keyframes idea-sobe { from { opacity: .15; transform: translateY(24px) scale(.97); } }
+@keyframes idea-linha { to { width: 100%; } }
+@keyframes idea-brilho { 0% { left: -60%; } 28%, 100% { left: 135%; } }
+@keyframes idea-k { 50% { color: var(--red-hot); } }
 .idea .num { font-size: clamp(30px, 2.6vw, 40px); margin-bottom: 4px; }
 .idea .k { font: 600 9.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .idea h3 { margin: 0; font: 700 17px/1.2 var(--f-body); }
@@ -680,25 +696,14 @@ p { margin: 0; }
       </div>
     </section>
 
-    <!-- 6 · Potencial: destaque -->
-    <section class="slide" data-chap="Potencial" data-look="wire" aria-label="Até onde podemos chegar">
-      <div class="inner">
-        <div class="eyebrow">Potencial</div>
-        <h2>Até onde podemos chegar<span class="dot">.</span></h2>
-        <p class="lead">Com pessoas, projetos, orçamentos e produção no mesmo lugar, o portal pode deixar de só registrar o trabalho e passar a <mark>ajudar a decidir</mark>.</p>
-        <div class="feature">
-          <div style="display: grid; gap: 14px"><div class="num">01</div><h3>Cada projeto contado do início ao fim.</h3></div>
-          <div style="display: grid; gap: 14px"><p>Proposta aprovada, orçamento, pessoas alocadas, horas trabalhadas, uso do render farm, entrega e faturamento numa única linha do tempo por projeto. No meio do caminho já dá para saber se ele vai fechar no lucro.</p><p class="has"><b>Já temos:</b> propostas, orçamentos, projetos e financeiro usando o mesmo código de projeto.</p></div>
-        </div>
-      </div>
-    </section>
-
     <!-- 7 · Potencial: próximos passos -->
     <section class="slide" data-chap="Potencial" data-look="wire" aria-label="Próximos passos">
       <div class="inner">
         <div class="eyebrow">Potencial</div>
-        <h2>E mais oito passos<span class="dot">.</span></h2>
+        <h2>Próximos passos<span class="dot">.</span></h2>
+        <p class="lead">Com pessoas, projetos, orçamentos e produção no mesmo lugar, o portal pode deixar de só registrar o trabalho e passar a <mark>ajudar a decidir</mark>.</p>
         <div class="grid4" id="grid4"></div>
+        <p class="has"><b>Já temos:</b> propostas, orçamentos, projetos e financeiro usando o mesmo código de projeto.</p>
       </div>
     </section>
 
@@ -856,6 +861,7 @@ p { margin: 0; }
     ['Viabilidade', 'Orçamento com custo real', 'O preço nasce do custo real do time e dos terceiros, com a rentabilidade à vista.', 'Precificador, montagem do orçamento, entregáveis e terceiros.', '/viabilidade/precificador?tab=gestao']
   ];
   const ideias = [
+    ['Projeto', 'Cada projeto contado do início ao fim', 'Proposta, orçamento, pessoas, horas, render, entrega e faturamento numa linha do tempo. No meio do caminho já dá para saber se fecha no lucro.'],
     ['Render farm', 'Quanto cada projeto usa de máquina', 'Horas de render e disco por projeto, ao lado do orçamento.'],
     ['Reuniões', 'Reunião que vira registro', 'Gravação, transcrição e resumo na ficha do projeto.'],
     ['Assistente', 'Perguntar ao portal', 'Quem está livre? Quanto falta faturar? Com a fonte de cada número.'],
@@ -907,7 +913,7 @@ p { margin: 0; }
 
   /* ---------- Potencial e ganhos ---------- */
   const g4 = document.getElementById('grid4');
-  ideias.forEach(([k, t, p], i) => { const d = el('article', 'idea'); d.append(txt(el('div', 'num'), String(i + 2).padStart(2, '0')), txt(el('div', 'k'), k), txt(el('h3'), t), txt(el('p'), p)); g4.appendChild(d); });
+  ideias.forEach(([k, t, p], i) => { const d = el('article', 'idea'); d.style.setProperty('--i', i); d.append(txt(el('div', 'k'), k), txt(el('h3'), t), txt(el('p'), p)); g4.appendChild(d); });
   const g3 = document.getElementById('grid3');
   ganhos.forEach(([a, b, p]) => { const d = el('article', 'gain-c'); const w = el('div', 'w'); w.textContent = a; w.appendChild(txt(el('span'), b)); d.append(w, txt(el('p'), p)); g3.appendChild(d); });
 
