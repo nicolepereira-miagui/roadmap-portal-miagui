@@ -391,7 +391,7 @@ p { margin: 0; }
 /* Próximos passos: os tópicos sobem em sequência, a linha vermelha se desenha no topo e um brilho de render passa de tempos em tempos */
 .idea { position: relative; overflow: hidden; transition: background .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
 .idea:hover { transform: translateY(-3px); }
-#grid4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#grid4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1000px) { #grid4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 680px) { #grid4 { grid-template-columns: 1fr; } }
 .idea::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--red); box-shadow: 0 0 10px rgba(242,27,59,.7); }
@@ -861,15 +861,16 @@ p { margin: 0; }
     ['Viabilidade', 'Orçamento com custo real', 'O preço nasce do custo real do time e dos terceiros, com a rentabilidade à vista.', 'Precificador, montagem do orçamento, entregáveis e terceiros.', '/viabilidade/precificador?tab=gestao']
   ];
   const ideias = [
-    ['Projeto', 'Cada projeto contado do início ao fim', 'Proposta, orçamento, pessoas, horas, render, entrega e faturamento numa linha do tempo. No meio do caminho já dá para saber se fecha no lucro.'],
-    ['Render farm', 'Quanto cada projeto usa de máquina', 'Horas de render e armazenamento por projeto, ao lado do orçamento.'],
+    ['Projeto', 'Cada projeto contado do início ao fim', 'Proposta, orçamento, pessoas, horas, render e armazenamento, entrega e faturamento numa linha do tempo. No meio do caminho já dá para saber se fecha no lucro.'],
     ['Reuniões', 'Reunião que vira registro', 'Gravação, transcrição e resumo no histórico do portal.'],
     ['Assistente', 'Perguntar ao portal', 'Quem está livre? Quanto falta faturar? Com a fonte de cada número.'],
     ['Alertas', 'O portal avisa antes', 'Férias vencendo, projeto passando do orçamento, contrato de freelancer no fim.'],
     ['Talentos', 'O time certo para cada job', 'Quem está livre e já fez trabalhos parecidos, do time e freelancers.'],
     ['Carreira', 'Trilha de carreira à vista', 'Cargo, trilha e próximo passo na tela de cada pessoa.'],
     ['Diretoria', 'O mês inteiro numa tela', 'Pessoas, produção, caixa e comercial lado a lado.'],
-    ['Acervo', 'Cada projeto vira case', 'Imagens, time e números de cada entrega, à mão na próxima proposta.']
+    ['Acervo', 'Cada projeto vira case', 'Imagens, time e números de cada entrega, à mão na próxima proposta.'],
+    ['Operações', 'Indicadores de Operações', 'Ocupação das equipes, prazos, entregas e horas de cada projeto num painel só.'],
+    ['Pessoas', 'Performance de pessoas', 'Entregas, horas, avaliações e feedbacks de cada pessoa lado a lado, para decidir com dados.']
   ];
   const ganhos = [
     ['Tem', 'po', 'Menos planilha, retrabalho e pedido por mensagem.'],
